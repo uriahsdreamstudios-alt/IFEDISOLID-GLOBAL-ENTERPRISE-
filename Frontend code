@@ -1,0 +1,595 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Phone, MessageCircle, ShieldCheck, Truck, Award, MapPin, HardHat, ClipboardCheck, Eye } from "lucide-react";
+import { SiteLayout } from "@/components/site/SiteLayout";
+import { Button } from "@/components/ui/button";
+import { SITE, waLink } from "@/lib/site";
+import hero from "@/assets/hero.jpg";
+import cement from "@/assets/cement.jpg";
+import rods from "@/assets/rods.jpg";
+import wire from "@/assets/wire.jpg";
+import tank from "@/assets/tank.jpg";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "IFEDISOLID Global Enterprise — Lafarge Cement & Building Materials, Enugu" },
+      { name: "description", content: "Authorized Lafarge cement distributor in Enugu. Cement, iron rods, binding wire and water tanks. Fast delivery, fair prices. Call 0806 881 5001." },
+      { property: "og:title", content: "IFEDISOLID Global Enterprise — Building Materials, Enugu" },
+      { property: "og:description", content: "Authorized Lafarge distributor. Cement, iron rods, binding wire, water tanks." },
+      { property: "og:type", content: "website" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          name: SITE.name,
+          telephone: SITE.phoneTel,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "1 Ngene St, Awkunanaw",
+            addressLocality: "Enugu",
+            postalCode: "400107",
+            addressRegion: "Enugu",
+            addressCountry: "NG",
+          },
+          founder: SITE.ceo,
+          description: SITE.description,
+        }),
+      },
+    ],
+  }),
+  component: HomePage,
+});
+
+const products = [
+  { img: cement, name: "Lafarge Cement", desc: "Genuine Elephant & Supaset cement — bagged and bulk." },
+  { img: rods, name: "Iron Rods", desc: "All sizes: 8mm, 10mm, 12mm, 16mm, 20mm, 25mm." },
+  { img: wire, name: "Binding Wire", desc: "Strong galvanized binding wire coils for rebar work." },
+  { img: tank, name: "Water Tanks", desc: "Durable plastic water tanks in multiple capacities." },
+];
+
+const features = [
+  { icon: ShieldCheck, title: "Authorized Lafarge Distributor", desc: "100% genuine cement, sourced directly." },
+  { icon: Truck, title: "Fast, Reliable Delivery", desc: "We deliver to your site across Enugu and beyond." },
+  { icon: Award, title: "Fair, Transparent Pricing", desc: "Competitive bulk and retail prices, no surprises." },
+  { icon: MapPin, title: "Right Here in Awkunanaw", desc: "Conveniently located, easy to reach and load." },
+];
+
+function HomePage() {
+  return (
+    <SiteLayout>
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <img src={hero} alt="Cement bags and steel rebar at IFEDISOLID warehouse in Enugu" width={1920} height={1080} className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0" style={{ background: "var(--gradient-hero)" }} />
+        <div className="relative mx-auto max-w-6xl px-4 py-20 md:py-28 text-primary-foreground">
+          <span className="inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-xs font-medium backdrop-blur">
+            Authorized Lafarge Distributor • Enugu
+          </span>
+          <h1 className="mt-4 max-w-3xl text-4xl md:text-6xl font-bold tracking-tight">
+            Solid materials. <span className="text-primary-glow">Solid trust.</span>
+          </h1>
+          <p className="mt-4 max-w-2xl text-base md:text-lg text-white/90">
+            {SITE.name} supplies premium cement, iron rods, binding wire and water tanks
+            for builders, contractors and homeowners across Enugu and the South-East.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Button asChild size="lg">
+              <Link to="/contact">Request a Quote <ArrowRight className="h-4 w-4" /></Link>
+            </Button>
+            <Button asChild size="lg" variant="secondary">
+              <a href={`tel:${SITE.phoneTel}`}><Phone className="h-4 w-4" /> {SITE.phoneDisplay}</a>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="bg-white/10 text-white border-white/30 hover:bg-white/20 hover:text-white">
+              <a href={waLink(`Hello ${SITE.shortName}, I'd like a quote.`)} target="_blank" rel="noreferrer">
+                <MessageCircle className="h-4 w-4" /> WhatsApp
+              </a>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust strip */}
+      <section className="border-b border-border bg-secondary/40">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 md:grid-cols-4 gap-6 px-4 py-8 text-center">
+          <Stat label="Years in business" value="10+" />
+          <Stat label="Sites supplied" value="500+" />
+          <Stat label="Products in stock" value="4 lines" />
+          <Stat label="Avg. delivery" value="Same day" />
+        </div>
+      </section>
+
+      {/* Products */}
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <SectionHeading
+          eyebrow="What we sell"
+          title="Building materials, ready when you are"
+          desc="Quality you can trust on every job — from a single bag to a full truckload."
+        />
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {products.map((p) => (
+            <Link key={p.name} to="/products" className="group rounded-xl overflow-hidden border border-border bg-card transition-all hover:shadow-[var(--shadow-elegant)]">
+              <div className="aspect-[4/3] overflow-hidden bg-muted">
+                <img src={p.img} alt={p.name} loading="lazy" className="h-full w-full object-cover transition-transform group-hover:scale-105" />
+              </div>
+              <div className="p-4">
+                <h3 className="font-semibold">{p.name}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{p.desc}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Why us */}
+      <section className="bg-secondary/40 border-y border-border">
+        <div className="mx-auto max-w-6xl px-4 py-16">
+          <SectionHeading
+            eyebrow="Why builders choose us"
+            title="The trusted partner for your project"
+          />
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {features.map((f) => (
+              <div key={f.title} className="rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-card)]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <f.icon className="h-5 w-5" />
+                </div>
+                <h3 className="mt-4 font-semibold">{f.title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contractor services */}
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <SectionHeading
+          eyebrow="Beyond materials"
+          title="Contractor & project supervision services"
+          desc="Away from site, or simply want a trusted hand to run things? We manage and supervise building projects on your behalf — with a proven track record."
+        />
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            { icon: HardHat, title: "Project management", desc: "End-to-end coordination of labour, materials and timelines so your build stays on track." },
+            { icon: Eye, title: "Site supervision", desc: "On-the-ground oversight while you're away — quality checks, daily progress and honest reporting." },
+            { icon: ClipboardCheck, title: "Proven reliability", desc: "A track record of delivered projects and clients who trust us with their builds, big and small." },
+          ].map((f) => (
+            <div key={f.title} className="rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-card)]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <f.icon className="h-5 w-5" />
+              </div>
+              <h3 className="mt-4 font-semibold">{f.title}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-8">
+          <Button asChild>
+            <Link to="/contact">Discuss your project <ArrowRight className="h-4 w-4" /></Link>
+          </Button>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <div className="rounded-2xl p-8 md:p-12 text-primary-foreground" style={{ background: "var(--gradient-primary)" }}>
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div>
+              <h2 className="text-2xl md:text-3xl font-bold">Ready to start your project?</h2>
+              <p className="mt-2 max-w-xl text-white/90">
+                Get a quick quote on cement, rods, binding wire or tanks. We respond fast.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Button asChild size="lg" variant="secondary">
+                <Link to="/contact">Request a Quote</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="bg-white/10 text-white border-white/30 hover:bg-white/20 hover:text-white">
+                <a href={`tel:${SITE.phoneTel}`}>Call {SITE.phoneDisplay}</a>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </SiteLayout>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <div className="text-2xl md:text-3xl font-bold text-primary">{value}</div>
+      <div className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">{label}</div>
+    </div>
+  );
+}
+
+function SectionHeading({ eyebrow, title, desc }: { eyebrow?: string; title: string; desc?: string }) {
+  return (
+    <div className="max-w-2xl">
+      {eyebrow && <span className="text-xs font-semibold uppercase tracking-wider text-primary">{eyebrow}</span>}
+      <h2 className="mt-2 text-3xl md:text-4xl font-bold tracking-tight">{title}</h2>
+      {desc && <p className="mt-3 text-muted-foreground">{desc}</p>}
+    </div>
+  );
+}
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Check, ArrowRight, HardHat } from "lucide-react";
+import { SiteLayout } from "@/components/site/SiteLayout";
+import { Button } from "@/components/ui/button";
+import cement from "@/assets/cement.jpg";
+import rods from "@/assets/rods.jpg";
+import wire from "@/assets/wire.jpg";
+import tank from "@/assets/tank.jpg";
+
+export const Route = createFileRoute("/products")({
+  head: () => ({
+    meta: [
+      { title: "Products — Cement, Rods, Binding Wire & Tanks | IFEDISOLID" },
+      { name: "description", content: "Browse our products: Lafarge cement (Elephant, Supaset), iron rods in all sizes, binding wire and durable water tanks. Request a quote in Enugu." },
+      { property: "og:title", content: "Building Material Products — IFEDISOLID Enugu" },
+      { property: "og:description", content: "Lafarge cement, iron rods, binding wire and water tanks — supplied across Enugu." },
+    ],
+  }),
+  component: ProductsPage,
+});
+
+const items = [
+  {
+    img: cement,
+    name: "Lafarge Cement",
+    tag: "Authorized Distributor",
+    desc: "As authorized distributors for the Lafarge group, we supply 100% genuine Elephant and Supaset cement. Available in 50kg bags and bulk truckloads for projects of any size.",
+    bullets: ["Elephant Cement", "Supaset Cement", "Bagged & bulk supply", "Wholesale & retail"],
+  },
+  {
+    img: rods,
+    name: "Iron Rods (Reinforcement Bars)",
+    tag: "All sizes in stock",
+    desc: "High-tensile iron rods for foundations, columns, beams and slabs. We stock the full range of standard construction sizes.",
+    bullets: ["8mm, 10mm, 12mm", "16mm, 20mm, 25mm", "Sold per length or per ton", "Bulk discounts available"],
+  },
+  {
+    img: wire,
+    name: "Binding Wire",
+    tag: "Strong & galvanized",
+    desc: "Quality galvanized binding wire for tying reinforcement steel. Sold by coil or by weight.",
+    bullets: ["Galvanized finish", "Consistent gauge", "By coil or by kg", "Reliable supply"],
+  },
+  {
+    img: tank,
+    name: "Water Storage Tanks",
+    tag: "Multiple capacities",
+    desc: "Durable plastic water storage tanks suitable for homes, sites and commercial buildings.",
+    bullets: ["500L – 5,000L+", "UV-stabilized plastic", "For roof or ground use", "Delivery available"],
+  },
+];
+
+function ProductsPage() {
+  return (
+    <SiteLayout>
+      <section className="border-b border-border bg-secondary/40">
+        <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+          <span className="text-xs font-semibold uppercase tracking-wider text-primary">Our products</span>
+          <h1 className="mt-2 text-4xl md:text-5xl font-bold tracking-tight">Everything you need to build, in one place</h1>
+          <p className="mt-3 max-w-2xl text-muted-foreground">
+            From a single bag of cement to full truckloads of building materials —
+            we've got you covered.
+          </p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-12 space-y-12">
+        {items.map((item, idx) => (
+          <article key={item.name} className="grid gap-8 md:grid-cols-2 md:items-center">
+            <div className={`overflow-hidden rounded-xl border border-border bg-muted ${idx % 2 ? "md:order-2" : ""}`}>
+              <img src={item.img} alt={item.name} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+            </div>
+            <div>
+              <span className="inline-block rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">{item.tag}</span>
+              <h2 className="mt-3 text-2xl md:text-3xl font-bold">{item.name}</h2>
+              <p className="mt-3 text-muted-foreground">{item.desc}</p>
+              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                {item.bullets.map((b) => (
+                  <li key={b} className="flex items-start gap-2 text-sm">
+                    <Check className="h-4 w-4 mt-0.5 text-success" /> <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+              <Button asChild className="mt-6">
+                <Link to="/contact">Request a quote <ArrowRight className="h-4 w-4" /></Link>
+              </Button>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      {/* Contractor services */}
+      <section className="mx-auto max-w-6xl px-4 pb-16">
+        <div className="rounded-2xl border border-border bg-card p-8 md:p-12 shadow-[var(--shadow-card)]">
+          <div className="flex items-start gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <HardHat className="h-6 w-6" />
+            </div>
+            <div>
+              <span className="inline-block rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">Service</span>
+              <h2 className="mt-2 text-2xl md:text-3xl font-bold">Contractor & Project Supervision</h2>
+              <p className="mt-3 text-muted-foreground max-w-2xl">
+                We don't just supply materials — we also help you run, manage and
+                supervise your building projects. Whether you're away or simply prefer
+                to leave the day-to-day to a trusted hand, our team brings a proven
+                track record of reliable, well-managed builds.
+              </p>
+              <ul className="mt-4 grid gap-2 sm:grid-cols-2 max-w-2xl">
+                {[
+                  "Project planning & costing",
+                  "On-site supervision",
+                  "Labour coordination",
+                  "Progress reporting while you're away",
+                ].map((b) => (
+                  <li key={b} className="flex items-start gap-2 text-sm">
+                    <Check className="h-4 w-4 mt-0.5 text-success" /> <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+              <Button asChild className="mt-6">
+                <Link to="/contact">Talk to us about your project <ArrowRight className="h-4 w-4" /></Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </SiteLayout>
+  );
+}
+import { Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { Menu, X, Phone } from "lucide-react";
+import { SITE } from "@/lib/site";
+import { Button } from "@/components/ui/button";
+import logo from "@/assets/logo.jpg";
+
+const nav = [
+  { to: "/", label: "Home" },
+  { to: "/products", label: "Products" },
+  { to: "/about", label: "About" },
+  { to: "/gallery", label: "Gallery" },
+  { to: "/contact", label: "Contact" },
+] as const;
+
+export function Header() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/85 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+        <Link to="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
+          <img src={logo} alt="IFEDISOLID Global Enterprise logo" className="h-10 w-10 rounded-full object-cover ring-1 ring-border" />
+          <div className="hidden sm:flex flex-col leading-tight">
+            <span className="text-sm font-semibold text-foreground">IFEDISOLID</span>
+            <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
+              Global Enterprise
+            </span>
+          </div>
+        </Link>
+
+        <nav className="hidden md:flex items-center gap-1">
+          {nav.map((n) => (
+            <Link
+              key={n.to}
+              to={n.to}
+              activeOptions={{ exact: n.to === "/" }}
+              className="px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              activeProps={{ className: "px-3 py-2 text-sm font-medium text-primary" }}
+            >
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <Button asChild size="sm" className="hidden sm:inline-flex">
+            <a href={`tel:${SITE.phoneTel}`}>
+              <Phone className="h-4 w-4" />
+              Call Now
+            </a>
+          </Button>
+          <button
+            className="md:hidden inline-flex items-center justify-center rounded-md p-2 text-foreground hover:bg-muted"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+      {open && (
+        <div className="md:hidden border-t border-border bg-background">
+          <nav className="mx-auto flex max-w-6xl flex-col px-4 py-2">
+            {nav.map((n) => (
+              <Link
+                key={n.to}
+                to={n.to}
+                activeOptions={{ exact: n.to === "/" }}
+                onClick={() => setOpen(false)}
+                className="rounded-md px-3 py-3 text-sm font-medium text-muted-foreground hover:bg-muted"
+                activeProps={{
+                  className:
+                    "rounded-md px-3 py-3 text-sm font-medium text-primary bg-accent",
+                }}
+              >
+                {n.label}
+              </Link>
+            ))}
+            <a
+              href={`tel:${SITE.phoneTel}`}
+              className="mt-1 rounded-md bg-primary px-3 py-3 text-sm font-semibold text-primary-foreground text-center"
+            >
+              Call {SITE.phoneDisplay}
+            </a>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
+import { Link } from "@tanstack/react-router";
+import { MapPin, Phone, Clock } from "lucide-react";
+import { SITE } from "@/lib/site";
+import logo from "@/assets/logo.jpg";
+
+export function Footer() {
+  return (
+    <footer className="mt-20 border-t border-border bg-secondary/40">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-4">
+        <div className="md:col-span-2">
+          <div className="flex items-center gap-2">
+            <img src={logo} alt="IFEDISOLID logo" className="h-9 w-9 rounded-full object-cover ring-1 ring-border" />
+            <span className="font-semibold">{SITE.name}</span>
+          </div>
+          <p className="mt-3 max-w-md text-sm text-muted-foreground">
+            Authorized distributor for Lafarge cement and trusted supplier of building
+            materials across Enugu and the South-East.
+          </p>
+        </div>
+        <div>
+          <h4 className="text-sm font-semibold">Quick links</h4>
+          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+            <li><Link to="/products" className="hover:text-foreground">Products</Link></li>
+            <li><Link to="/about" className="hover:text-foreground">About</Link></li>
+            <li><Link to="/gallery" className="hover:text-foreground">Gallery</Link></li>
+            <li><Link to="/contact" className="hover:text-foreground">Contact</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h4 className="text-sm font-semibold">Reach us</h4>
+          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+            <li className="flex gap-2"><Phone className="h-4 w-4 mt-0.5 shrink-0" /><a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a></li>
+            <li className="flex gap-2"><MapPin className="h-4 w-4 mt-0.5 shrink-0" /><span>{SITE.address}</span></li>
+            <li className="flex gap-2"><Clock className="h-4 w-4 mt-0.5 shrink-0" /><span>{SITE.hours}</span></li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-border">
+        <div className="mx-auto max-w-6xl px-4 py-4 text-xs text-muted-foreground flex flex-col sm:flex-row justify-between gap-2">
+          <span>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</span>
+          <span>CEO: {SITE.ceo}</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { submitInquiry } from "@/lib/inquiries.functions";
+import { z } from "zod";
+
+const Schema = z.object({
+  name: z.string().trim().min(2, "Please enter your name").max(100),
+  phone: z.string().trim().min(7, "Enter a valid phone number").max(30),
+  email: z.string().trim().email("Invalid email").max(255).optional().or(z.literal("")),
+  product: z.string().trim().max(100).optional().or(z.literal("")),
+  message: z.string().trim().min(2, "Add a short message").max(2000),
+});
+
+export function InquiryForm({ defaultProduct = "" }: { defaultProduct?: string }) {
+  const submit = useServerFn(submitInquiry);
+  const [loading, setLoading] = useState(false);
+  const [form, setForm] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    product: defaultProduct,
+    message: "",
+  });
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const parsed = Schema.safeParse(form);
+    if (!parsed.success) {
+      toast.error(parsed.error.issues[0]?.message ?? "Please check the form");
+      return;
+    }
+    setLoading(true);
+    try {
+      await submit({ data: parsed.data });
+      toast.success("Thanks! We'll get back to you shortly.");
+      setForm({ name: "", phone: "", email: "", product: defaultProduct, message: "" });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Something went wrong");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="space-y-1.5">
+          <Label htmlFor="name">Full name *</Label>
+          <Input id="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required maxLength={100} />
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="phone">Phone *</Label>
+          <Input id="phone" type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} required maxLength={30} />
+        </div>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="space-y-1.5">
+          <Label htmlFor="email">Email (optional)</Label>
+          <Input id="email" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} maxLength={255} />
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="product">Product of interest</Label>
+          <Select value={form.product || undefined} onValueChange={(v) => setForm({ ...form, product: v })}>
+            <SelectTrigger id="product"><SelectValue placeholder="Select…" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="Lafarge Cement">Lafarge Cement</SelectItem>
+              <SelectItem value="Iron Rods">Iron Rods</SelectItem>
+              <SelectItem value="Binding Wire">Binding Wire</SelectItem>
+              <SelectItem value="Water Tanks">Water Tanks</SelectItem>
+              <SelectItem value="Contractor / Project Supervision">Contractor / Project Supervision</SelectItem>
+              <SelectItem value="Other">Other</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+      <div className="space-y-1.5">
+        <Label htmlFor="message">Message / quantity needed *</Label>
+        <Textarea id="message" rows={5} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} required maxLength={2000} />
+      </div>
+      <Button type="submit" disabled={loading} className="w-full sm:w-auto">
+        {loading ? "Sending…" : "Send enquiry"}
+      </Button>
+    </form>
+  );
+}
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);          /* white */
+  --foreground: oklch(0.22 0.04 250);  /* dark slate */
+  --primary: oklch(0.42 0.14 250);     /* corporate blue */
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0.01 250);  /* light grey */
+  --muted-foreground: oklch(0.5 0.03 250);
+  --success: oklch(0.62 0.15 155);     /* green for WhatsApp/checks */
+  --border: oklch(0.91 0.01 250);
+  --gradient-hero: linear-gradient(135deg, oklch(0.32 0.12 250 / 0.85), oklch(0.45 0.15 245 / 0.7));
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --shadow-card: 0 1px 3px 0 oklch(0 0 0 / 0.06), 0 1px 2px -1px oklch(0 0 0 / 0.04);
+}
